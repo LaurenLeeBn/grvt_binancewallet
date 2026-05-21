@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <script>
+    (function() {
+      var MOBILE_URL  = 'https://app.binance.com/uni-qr/web3-onchain-opportunities';
+      var DESKTOP_URL = 'https://grvt.io/exchange/onboarding/login';
+
+      var ua = navigator.userAgent || '';
+
+      // Quick mobile/tablet detection (includes iPads which spoof as desktop)
+      var isMobile = /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua)
+                  || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua))   // iPadOS 13+
+                  || (navigator.maxTouchPoints > 1 && /Windows/.test(ua));     // Windows touch
+
+      window.location.replace(isMobile ? MOBILE_URL : DESKTOP_URL);
+    })();
+  </script>
+</head>
+<body>
+  <p style="text-align:center;font-family:sans-serif;margin-top:40px;color:#555;">
+    Redirecting&hellip; if nothing happens,
+    <a href="https://grvt.io/exchange/onboarding/login">click here</a>.
+  </p>
+</body>
+</html>
